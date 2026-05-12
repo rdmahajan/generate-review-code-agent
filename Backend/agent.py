@@ -1,3 +1,6 @@
+# this file content main business logic.
+# Responsibilities --> preparing prompts, calling the OpenAIService, validating inputs, and cleaning outputs.
+
 from config import (
   code_generation_model, 
   code_review_model,
@@ -16,23 +19,25 @@ from utils import clean_code_output
 
 
 class CodeAgent:
-    def __init__(self):
-        self.code_generation_model = code_generation_model
-        self.code_review_model = code_review_model
+    def __init__(self):                                                  # constructor method, runs automatically when objects created.
+        self.code_generation_model = code_generation_model               # store generation model inside object.
+        self.code_review_model = code_review_model                       # store review model inside object.
 
+    # method for code generation.
     def generate_code(self, task: str):
       if not task.strip():
           raise ValueError("Task description cannot be empty.")
       
-      prompt = CODE_GENERATION_PROMPT.format(task=task)
+      prompt = CODE_GENERATION_PROMPT.format(task=task)                     # injects user task into prompts template.
 
+      # creates chat msg list.
       messages = [
           {
-              "role": "system", 
+              "role": "system",                                             # it controls AI behavior.
               "content": "You are a professional software engineer "
           },
           {
-              "role": "user", 
+              "role": "user",                                              # actual user request.
               "content": prompt
           }
         ]

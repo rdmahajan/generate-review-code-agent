@@ -1,5 +1,5 @@
 openai
-python-dotenv
-fastapi 
-uvicorn
-pydantic
+python-dotenv              # used to load environment variables.
+fastapi                    # web framework for building APIs.
+uvicorn                    # ASGI server for running FastAPI applications.
+pydantic                   # data validation
